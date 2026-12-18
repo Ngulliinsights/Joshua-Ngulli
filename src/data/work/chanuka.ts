@@ -1,0 +1,52 @@
+import type { CaseStudy } from "../types";
+
+export const chanuka: CaseStudy = {
+  slug: "chanuka",
+  name: "Chanuka",
+  schematic: "CHANUKA.AST_ENGINE",
+  pipeline: ["Bill ingestion", "AST parsing", "Constitution & conflict checks", "Named-reviewer sign-off"],
+  role: "Technical PM & systems builder",
+  period: "Pre-launch",
+  status: "Pre-launch · Staging live",
+  tagline: "Reads the law while it is being made.",
+  what: "Legislative and constitutional accountability infrastructure for Kenya. It turns bills and statutory instruments into provision-level records, each linked to its source text, and publishes findings only after a named human reviewer has signed them.",
+  why: "Law is made faster than the public can read it. Comment windows are short and close whether or not anyone has read the text, so accountability usually arrives late, in court or on the street.",
+  how: "It parses bills into provisions, compares drafts, and is built to test each provision against the Constitution and a bill’s stated purpose against what its text would allow. Every finding waits for a named reviewer, anonymised in public and logged internally. It works on the web and over USSD.",
+  summary: "Chanuka is legislative and constitutional accountability infrastructure for Kenya. It reads bills and statutory instruments as they are made and publishes findings only after a named human reviewer has signed them.",
+  tags: ["Abstract Syntax Tree", "Pretext analysis", "Conflict-of-interest tiers", "Review gate", "USSD", "Civic tech"],
+  externalUrl: "https://chanuka-client.onrender.com",
+  externalLabel: "Live staging ↗",
+  problem: [
+    "The Constitution makes public participation part of lawmaking (Articles 10 and 118) and gives citizens a right of access to information (Article 35). The Gazette, Hansard and bills are public, but they are hard to read at volume and hard to compare across drafts.",
+    "Accountability in Kenya is mostly reactive: litigation after enactment, protest after outrage. Chanuka works at the earlier stage, on the text while it is still being made, and it covers the whole Constitution, not a single article.",
+  ],
+  architecture: [
+    { title: "Provision-level records", body: "Bills and statutory instruments are parsed into a tree of provisions (an Abstract Syntax Tree), each linked to its source text. Versions are compared provision by provision, so a change between drafts is visible." },
+    { title: "Constitution and purpose checks", body: "Chanuka is built to map provisions to the Articles they could affect, and to set a bill’s stated purpose beside what its text would allow. The aim is structural: what the text permits in the worst case, whoever holds office." },
+    { title: "Conflict-of-interest tiers", body: "Conflict-of-interest analysis is entity-first, not person-first. Four data tiers (0 to 3) control what can be shown, and each publication passes a gate. Tier 2 stays blocked until counsel clears it, and named findings need expert review." },
+    { title: "Web and USSD", body: "Citizens reach Chanuka on the web or over USSD, so access does not depend on a smartphone or a data plan." },
+  ],
+  tradeoffs: [
+    "Assess text and process, never intent. A finding says a provision “potentially implicates” an Article. It never says “violates” and never says anyone acted in bad faith.",
+    "Link records only on documented keys. Two records are joined when a documented key matches, and a human confirms the link before publication.",
+    "Show gaps as gaps. Missing data is reported as missing, never turned into suspicion.",
+    "Hold every finding for review. Nothing publishes without a named reviewer’s decision, which slows publication on purpose.",
+    "Put AI underneath, not on top. Parsing, rules and the review gate are deterministic. AI speeds the work up and never publishes.",
+  ],
+  governance: [
+    "A named human reviewer signs every published finding. Public outputs carry an institutional signatory and a pseudonymous audit code, and reviewer identities are logged internally.",
+    "Every override goes into a correction log.",
+    "Chanuka does not issue legal verdicts, score or rank individuals, infer family ties, ownership or intent, or profile private persons.",
+    "It carries no candidate, party or electoral content, sells no data and shows no advertising.",
+    "It has no enforcement power. It makes compliance checkable, and courts, committees and citizens decide what follows.",
+  ],
+  milestones: [
+    "Pre-launch, with a staging environment live.",
+    "Running today (as of November 2026): bill and Hansard ingestion from parliament.go.ke for Nairobi, and provision-level comparison across versions.",
+    "Also running: four-tier conflict-of-interest classification with publication gates, and a 17-criterion checklist for statutory instruments, applied manually.",
+    "Also running: public aggregate endpoints and an authenticated reader for published findings.",
+    "Next: a pilot across the 17 constituencies of Nairobi.",
+    "Still to build: automatic evaluation of the statutory-instrument checklist, a populated coverage ledger and a full temporal model.",
+    "Not claimed yet: accuracy figures. An evaluation set of 46 records exists and is waiting for human review.",
+  ],
+};
